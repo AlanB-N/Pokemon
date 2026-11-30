@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex Kanto 151 — Álbum Clásico de Cartas Coleccionables</title>
+
+  <!-- Fuentes de Google Fonts:
+       - "Press Start 2P" para etiquetas retro estilo GBA y números de Pokédex
+       - "Nunito" para descripciones, ataques y textos largos legibles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Hoja de estilos principal (Álbum coleccionista + GBA + Let's Go + Carta TCG 90s) -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- =========================================================================
+       CONTENEDOR PRINCIPAL DEL ÁLBUM COLECCIONISTA POKÉDEX KANTO 151
+       Combina estética de carpeta física de cartas, consola Game Boy Advance
+       y acentos cálidos de Pokémon Let's Go Pikachu! & Let's Go Eevee!
+       ========================================================================= -->
+  <div class="pokedex-shell">
+    <!-- =======================================================================
+         BARRA SUPERIOR DE CABECERA (GBA LED + Emblema Let's Go + Música)
+         ======================================================================= -->
+    <header class="album-header">
+      <div class="header-left">
+        <!-- Indicador LED de encendido estilo Game Boy Advance -->
+        <div class="gba-power-unit" title="Consola GBA encendida">
+          <span class="power-led" aria-hidden="true"></span>
+          <span class="power-label">POWER</span>
+        </div>
+
+        <!-- Emblema decorativo alusivo a Let's Go Pikachu & Eevee -->
+        <div class="letsgo-emblem" aria-label="Emblema Let's Go Pikachu y Eevee">
+          <span class="emblem-badge emblem-pikachu" title="Edición Pikachu">
+            <!-- Silueta minimalista de orejas/rayo estilo Pikachu -->
+            <svg viewBox="0 0 24 24" class="emblem-icon" aria-hidden="true">
+              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="emblem-badge emblem-eevee" title="Edición Eevee">
+            <!-- Silueta minimalista de estrella/cola cálida estilo Eevee -->
+            <svg viewBox="0 0 24 24" class="emblem-icon" aria-hidden="true">
+              <path d="M12 2.5l2.7 5.6 6.2.9-4.5 4.4 1.1 6.1L12 16.6l-5.5 2.9 1.1-6.1-4.5-4.4 6.2-.9L12 2.5z" fill="currentColor" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="header-titles">
+          <h1 class="album-title">POKÉDEX KANTO <span class="title-pill">151</span></h1>
+          <p class="album-subtitle">Álbum Clásico de Cartas Coleccionables · Edición Coleccionista</p>
+        </div>
+      </div>
+
+      <!-- Controles de Música Ambiental de Ruta y Contador Retro -->
+      <div class="header-controls">
+        <div class="gba-lcd-counter" aria-live="polite">
+          <span class="lcd-label">KANTO DEX</span>
+          <span id="lcdCounterValue" class="lcd-value">#001 / 151</span>
+        </div>
+
+        <div class="music-control-group">
+          <button
+            id="musicToggleBtn"
+            type="button"
+            class="music-btn"
+            aria-pressed="false"
+            title="Activar o desactivar música ambiental retro de ruta"
+          >
+            <span class="music-icon" aria-hidden="true">🎵</span>
+            <span id="musicBtnLabel">Música de Ruta: OFF</span>
+          </button>
+
+          <label class="volume-wrapper" for="musicVolume" title="Volumen de la música">
+            <span class="sr-only">Volumen de música ambiental</span>
+            <span class="volume-icon" aria-hidden="true">🔉</span>
+            <input
+              id="musicVolume"
+              type="range"
+              min="0"
+              max="100"
+              value="40"
+              class="volume-slider"
+            />
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         CUERPO PRINCIPAL DIVIDIDO EN:
+         1. Panel Lateral de Navegación Rápida (Lista 151 + Buscador + Filtro Tipo)
+         2. Área Central del Álbum de Cartas (Visor 3D + Botones L / R)
+         ======================================================================= -->
+    <main class="album-workspace">
+      <!-- PANEL LATERAL: ÍNDICE DE LOS 151 POKÉMON -->
+      <aside class="sidebar-panel" aria-label="Lista de los 151 Pokémon de Kanto">
+        <div class="sidebar-header">
+          <div class="sidebar-title-row">
+            <h2 class="sidebar-title">ÍNDICE KANTO</h2>
+            <span id="filteredCountBadge" class="count-badge">151</span>
+          </div>
+
+          <!-- Buscador en tiempo real por nombre o número (#001 - #151) -->
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="searchInput"
+              type="search"
+              class="search-input"
+              placeholder="Buscar nombre o #001 - #151..."
+              autocomplete="off"
+              aria-label="Buscar Pokémon por nombre o número"
+            />
+          </div>
+
+          <!-- Filtro por tipo elemental en español -->
+          <div class="filter-box">
+            <label for="typeFilterSelect" class="filter-label">TIPO ELEMENTAL:</label>
+            <select id="typeFilterSelect" class="type-select" aria-label="Filtrar por tipo elemental">
+              <option value="all">Todos los tipos</option>
+              <option value="grass">Planta</option>
+              <option value="fire">Fuego</option>
+              <option value="water">Agua</option>
+              <option value="electric">Eléctrico</option>
+              <option value="psychic">Psíquico</option>
+              <option value="fighting">Lucha</option>
+              <option value="normal">Normal</option>
+              <option value="poison">Veneno</option>
+              <option value="ground">Tierra</option>
+              <option value="flying">Volador</option>
+              <option value="bug">Bicho</option>
+              <option value="rock">Roca</option>
+              <option value="ghost">Fantasma</option>
+              <option value="ice">Hielo</option>
+              <option value="dragon">Dragón</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Lista desplazable con los 151 Pokémon -->
+        <ul id="pokemonList" class="pokemon-list" role="listbox" aria-label="Pokémon de Kanto">
+          <!-- Se rellena dinámicamente desde js/app.js -->
+        </ul>
+      </aside>
+
+      <!-- VISOR CENTRAL: PÁGINA ABIERTA DEL ÁLBUM CON FUNDA PLÁSTICA Y CARTA 3D -->
+      <section class="album-stage" aria-label="Visor de carta coleccionable">
+        <!-- Anillas metálicas decorativas de carpeta coleccionista (izquierda en escritorio) -->
+        <div class="binder-rings" aria-hidden="true">
+          <span class="binder-ring"></span>
+          <span class="binder-ring"></span>
+          <span class="binder-ring"></span>
+        </div>
+
+        <!-- Controles superiores tipo GBA: Botones físicos L / R y pista de teclado -->
+        <div class="stage-nav-bar">
+          <button
+            id="prevCardBtn"
+            type="button"
+            class="gba-shoulder-btn gba-btn-l"
+            title="Carta anterior (Flecha izquierda)"
+          >
+            <span class="shoulder-cap">◀ L</span>
+            <span class="shoulder-text">Anterior</span>
+          </button>
+
+          <div class="keyboard-hint" aria-hidden="true">
+            <span class="keycap">◀</span>
+            <span class="keycap">▶</span>
+            <span class="hint-text">Pasar cartas</span>
+          </div>
+
+          <button
+            id="nextCardBtn"
+            type="button"
+            class="gba-shoulder-btn gba-btn-r"
+            title="Carta siguiente (Flecha derecha)"
+          >
+            <span class="shoulder-text">Siguiente</span>
+            <span class="shoulder-cap">R ▶</span>
+          </button>
+        </div>
+
+        <!-- Página del álbum con funda plástica transparente protectora -->
+        <div class="album-page-sleeve">
+          <!-- Costura decorativa y reflejo plástico de funda coleccionista -->
+          <div class="sleeve-glare" aria-hidden="true"></div>
+
+          <!-- Estado de carga animado tipo Pokébola -->
+          <div id="pokeballLoader" class="pokeball-loader hidden" role="status" aria-live="polite">
+            <div class="pokeball-spinner" aria-hidden="true">
+              <div class="pokeball-top"></div>
+              <div class="pokeball-band"></div>
+              <div class="pokeball-center"></div>
+            </div>
+            <p class="loader-text">Abriendo funda de carta...</p>
+          </div>
+
+          <!-- Estado de error de red amigable -->
+          <div id="cardErrorState" class="card-error hidden" role="alert">
+            <p class="error-title">¡No se pudo cargar esta carta!</p>
+            <p id="cardErrorMessage" class="error-detail">Verifica tu conexión a internet para consultar la PokéAPI.</p>
+            <button id="retryLoadBtn" type="button" class="retry-btn">Reintentar</button>
+          </div>
+
+          <!-- Escena 3D donde reside la carta coleccionable clásica -->
+          <div id="cardViewport" class="card-viewport">
+            <article
+              id="pokemonCard"
+              class="tcg-card theme-normal"
+              tabindex="0"
+              aria-label="Carta coleccionable de Pokémon"
+            >
+              <!-- Capa holográfica 3D interactiva (reflejo foil que sigue el cursor) -->
+              <div class="card-holo-foil" aria-hidden="true"></div>
+              <div class="card-holo-sparkles" aria-hidden="true"></div>
+
+              <!-- Marco interior amarillo/dorado clásico de los años 90 -->
+              <div class="tcg-card-inner">
+                <!-- 1. ENCABEZADO DE LA CARTA -->
+                <header class="tcg-header">
+                  <div class="tcg-header-top">
+                    <span id="cardStageBadge" class="stage-badge">Básico</span>
+                    <span id="cardDexNumber" class="card-dex-badge">#001</span>
+                  </div>
+
+                  <div class="tcg-title-row">
+                    <h2 id="cardPokemonName" class="card-pokemon-name">Bulbasaur</h2>
+                    <div class="card-hp-group">
+                      <span class="hp-label">PS</span>
+                      <span id="cardHpValue" class="hp-value">45</span>
+                      <span id="cardPrimaryTypeOrb" class="energy-orb" title="Tipo elemental">🌿</span>
+                    </div>
+                  </div>
+
+                  <!-- Insignias redondeadas tipo píldora (estilo Let's Go) -->
+                  <div id="cardTypePills" class="card-type-pills">
+                    <!-- Generado dinámicamente -->
+                  </div>
+                </header>
+
+                <!-- 2. MARCO METÁLICO BISELADO CON ARTE OFICIAL -->
+                <div class="tcg-art-frame">
+                  <div class="art-backdrop">
+                    <img
+                      id="cardArtwork"
+                      class="card-artwork"
+                      src=""
+                      alt="Ilustración oficial del Pokémon"
+                    />
+                  </div>
+                  <!-- Placa metálica inferior: categoría, altura y peso -->
+                  <div class="art-spec-plate">
+                    <span id="cardGenus" class="spec-genus">Pokémon Semilla</span>
+                    <span class="spec-divider">·</span>
+                    <span id="cardHeight" class="spec-measure">Alt: 0.7 m</span>
+                    <span class="spec-divider">·</span>
+                    <span id="cardWeight" class="spec-measure">Peso: 6.9 kg</span>
+                  </div>
+                </div>
+
+                <!-- 3. BOTÓN DE GRITO OFICIAL CON ANIMACIÓN DE ONDA SONORA -->
+                <div class="cry-action-bar">
+                  <button
+                    id="playCryBtn"
+                    type="button"
+                    class="cry-btn"
+                    title="Reproducir grito clásico del Pokémon"
+                  >
+                    <span class="cry-speaker" aria-hidden="true">🔊</span>
+                    <span class="cry-text">Escuchar Grito</span>
+                    <span class="sound-wave" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </span>
+                  </button>
+                  <span id="crySourceTag" class="cry-source-tag">8-BIT CRY</span>
+                </div>
+
+                <!-- 4. SECCIÓN DE 2 ATAQUES REALES DE POKÉAPI -->
+                <section class="tcg-moves-section" aria-label="Ataques principales">
+                  <h3 class="section-mini-title">ATAQUES CLÁSICOS</h3>
+                  <div id="cardMovesContainer" class="moves-list">
+                    <!-- Se insertan 2 ataques reales desde js/app.js -->
+                  </div>
+                </section>
+
+                <!-- 5. PANEL DE ESTADÍSTICAS BASE (DESTACANDO PS Y DEFENSA) -->
+                <section class="tcg-stats-section" aria-label="Estadísticas base">
+                  <h3 class="section-mini-title">ESTADÍSTICAS BASE</h3>
+                  <div id="cardStatsGrid" class="stats-grid">
+                    <!-- Barras generadas desde js/app.js -->
+                  </div>
+                </section>
+
+                <!-- 6. CURIOSIDAD OFICIAL DE LA POKÉDEX (FLAVOR TEXT EN ESPAÑOL) -->
+                <section class="tcg-flavor-box" aria-label="Datos de la Pokédex">
+                  <p id="cardFlavorText" class="flavor-text">
+                    Cargando descripción oficial de la Pokédex...
+                  </p>
+                </section>
+
+                <!-- 7. DÓNDE ENCONTRARLO EN KANTO CLÁSICO -->
+                <section class="tcg-encounters-section" aria-label="Ubicaciones en Kanto">
+                  <div class="encounters-header">
+                    <span class="encounters-pin" aria-hidden="true">📍</span>
+                    <h3 class="section-mini-title">DÓNDE ENCONTRARLO EN KANTO</h3>
+                  </div>
+                  <div id="cardEncountersList" class="encounters-list">
+                    <!-- Etiquetas de zonas clásicas de Kanto -->
+                  </div>
+                </section>
+
+                <!-- Pie de carta coleccionable clásica -->
+                <footer class="tcg-card-footer">
+                  <span class="footer-edition">KANTO 1996 · EDICIÓN CLÁSICA</span>
+                  <span id="footerCardIndex" class="footer-card-number">001/151</span>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Carga secuencial de scripts sin type="module" para compatibilidad total (file:// y HTTP) -->
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
